@@ -19,6 +19,19 @@ It's a static site with no build step and no backend.
 | `index.html` | The catalogue: layout, styles and all the logic |
 | `contactus.html` | Contact and bulk-order page |
 
+## How it works
+
+```mermaid
+flowchart LR
+    Owner["Shop owner"] -->|"edits products"| Sheet[("Google Sheet<br/>name, category, tags,<br/>details, stock, price, image")]
+    Sheet -->|"gviz JSON, fetched on page load"| Site["Catalogue site<br/>index.html on GitHub Pages"]
+    Customer["Customer"] -->|"browse, filter, sort"| Site
+    Site -->|"Order or Contact button"| WA["WhatsApp<br/>pre-filled message"]
+    WA --> Owner
+```
+
+The sheet is the only data store. Edit a row and the site shows the change on the next page load, with no redeploy.
+
 ## How the data works
 
 `index.html` fetches the sheet through Google's `gviz` JSON endpoint. Each row is one product with these columns, in order:
@@ -40,13 +53,3 @@ Open `index.html` in a browser. You need to be online for the sheet, product ima
 ## Hosting
 
 Served with GitHub Pages from the `main` branch: https://ajithprajin.github.io/ssm-catalogue/
-
-## What was done in this repo
-
-This project used to live in my GitHub profile repo (`ajithprajin/ajithprajin`), mixed in with my profile. I moved it into its own repo and left the original history there.
-
-- Moved `index.html` and `contactus.html` into this repo with no functional changes.
-- Removed the `CNAME` file, so the site no longer uses the `sculptedbytes.com` custom domain and is served from the default GitHub Pages URL instead.
-- Removed a floating "group chat" button in `index.html` whose link was an unfinished placeholder (`chat.whatsapp.com/XXXXXXXXXXX`) and went nowhere.
-- Added this README.
-- Turned on GitHub Pages for this repo and turned it off on the old one.
